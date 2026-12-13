@@ -17,3 +17,5 @@
 /studio/assets/hashes.csv
 node_modules/
 .env*
+!/index.html
+!/.nojekyll

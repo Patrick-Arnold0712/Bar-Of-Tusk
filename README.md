@@ -2,7 +2,11 @@
 
 一款在浏览器中运行的 3D 调酒模拟器。使用 Three.js、Rapier 和 Web Audio，支持自由调配、经典配方、收藏复调及电影式出杯展示。
 
-## 运行
+## [▶ 在线试玩 Bar of Tusk](https://patrick-arnold0712.github.io/Bar-Of-Tusk/)
+
+无需安装，推荐电脑端使用鼠标操作。首次加载需要下载 3D 场景，点击页面后启用声音。
+
+## 本地运行
 
 下载并解压整个仓库，使用桌面版 Edge 或 Chrome 打开 `studio/index.html`。建议开启硬件加速。保留 `studio/assets/records/`，唱片机按需加载其中的 8 首音乐。
 
