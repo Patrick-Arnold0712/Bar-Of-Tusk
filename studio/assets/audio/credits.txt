@@ -1,0 +1,15 @@
+Kenney: Impact Sounds & RPG Audio, CC0 1.0 (see LICENSE).
+https://github.com/Boyquotes/kenney-impact-sounds-for-godot
+https://github.com/Boyquotes/kenney-rpg-audio-for-godot
+
+Freesound field recordings, all CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+bell.ogg - Table-Bell_Tischglocke_the-Mexican-Hat_Duisburg by the_very_Real_Horst
+https://freesound.org/people/the_very_Real_Horst/sounds/244703/
+pour.ogg - Pouring water into a glass by ahamirikia
+https://freesound.org/people/ahamirikia/sounds/710550/
+stir.ogg - Stirring glass by ChrisGrundlingh
+https://freesound.org/people/ChrisGrundlingh/sounds/765653/
+HQ MP3 previews trimmed, mixed to mono, level adjusted and encoded as Ogg Vorbis. Pour and stir crossfaded for looping.
+ice0.ogg, ice1.ogg, ice2.ogg - ice sounds4.wav by creeeeak (CC0 1.0)
+https://freesound.org/people/creeeeak/sounds/436967/
+Stereo HQ preview: trimmed to three strikes, normalized, faded, encoded as Vorbis.

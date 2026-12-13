@@ -1,0 +1,4 @@
+Poly Haven CC0 https://polyhaven.com/license
+studio.hdr — Studio Small 08, 2K HDRI https://polyhaven.com/a/studio_small_08
+slate.jpg — Slate Floor, 2K diffuse https://polyhaven.com/a/slate_floor
+Rapier @dimforge/rapier3d-compat 0.19.3 Apache-2.0 https://github.com/dimforge/rapier.js
