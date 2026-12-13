@@ -56,7 +56,7 @@ export function orderSlip(entries,stage){
  new ResizeObserver(()=>{if(custom)fold(slip.classList.contains('tucked'))}).observe(stage)
  return {order,update,face(back){
   document.body.classList.toggle('atRack',back)
-  if(items.length)fold(!back)
+  if(items.length)fold(!back||navigator.maxTouchPoints>0&&stage.clientHeight<540)
  },clear(){items=[];slip.hidden=true;lines.replaceChildren()},
  get space(){return slip.hidden||slip.classList.contains('tucked')||stage.clientWidth<690?0:Math.min(.35,(slip.offsetWidth+30)/stage.clientWidth)}}
 }

@@ -197,7 +197,7 @@ export function bar({mixing,resetDew,cubes,plume,scene,canvas,camera,stage,input
   for(let i=0;i<3;i++)inputs[i].value=v[i]
  }
  const active=()=>hands&&!finished
- function hint(msg){$('#hint').textContent=msg}
+ function hint(msg){$('#hint').textContent=navigator.maxTouchPoints?msg.replaceAll('右键','长按').replace(' · 滚轮微调',''):msg}
  function refresh(){
   const v=values(),total=v[0]+v[1]+v[2]
   $('#amount').textContent=+total.toFixed(1)+' ml'

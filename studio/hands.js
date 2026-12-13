@@ -179,6 +179,7 @@ export function hands({ticket,room,canvas,camera,entries,bench,choose,current,re
  window.addEventListener('pointerdown',ev=>{if(ev.target===canvas)down(ev)},true)
  canvas.addEventListener('contextmenu',ev=>ev.preventDefault())
  canvas.addEventListener('pointermove',ev=>{
+  if(ev.pointerType==='touch')return
   if(back()||turning()||!active)return
   aim(ev)
   if(!ready())return

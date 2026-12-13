@@ -137,6 +137,7 @@ export function turntable(scene,camera,canvas,player,ready){
  }
  window.addEventListener('pointerdown',e=>{
   const id=pick(e);if(!id||e.button!==0)return
+  if(e.pointerType==='touch'&&canvas.clientHeight<550&&canvas.getBoundingClientRect().height<canvas.clientHeight*1.4){e.stopImmediatePropagation();$('#musicKey').click();return}
   e.preventDefault();e.stopImmediatePropagation()
   if(id==='volume'){
    drag={pointer:e.pointerId,y:e.clientY,v:+$('#musicLevel').value}

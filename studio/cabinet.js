@@ -199,7 +199,7 @@ export function cabinet({chooseWare,bench,canvas,camera,room,studio,assets,tools
   }
  }
  let target=0,turn=0,grab=null,margin=0
- const hint=text=>$('#hint').textContent=text
+ const hint=text=>$('#hint').textContent=navigator.maxTouchPoints?text.replaceAll('右键','长按').replace('左键使用','轻触使用').replace('或滚轮倾倒','倾倒'):text
  function face(back){
   if(back&&(!ready()))return
   if(!back)unit.scoop.reset()
@@ -264,11 +264,11 @@ export function cabinet({chooseWare,bench,canvas,camera,room,studio,assets,tools
   }
   const dx=ev.clientX-grab.x,dy=ev.clientY-grab.y
   if(Math.hypot(dx,dy)>5)grab.moved=true
-  if(grab.door){grab.door.target=T.MathUtils.clamp(grab.start+dy/90,0,1);return}
+  if(grab.door){grab.door.target=T.MathUtils.clamp(grab.start+dy/(ev.pointerType==="touch"?52:90),0,1);return}
   if(grab.action)return
   const j=grab.joint
   if(j){
-   const travel=j.kind==='slide'?dy/75:-dx*j.sign/135
+   const travel=j.kind==='slide'?dy/(ev.pointerType==="touch"?48:75):-dx*j.sign/(ev.pointerType==="touch"?72:135)
    j.to=T.MathUtils.clamp(grab.start+travel,0,1)
   }else if(grab.entry&&dy>32){lift(grab.entry);grab=null}
   else if(!grab.entry&&Math.abs(dx)>85){close();grab=null}

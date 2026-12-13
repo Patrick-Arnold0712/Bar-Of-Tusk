@@ -1,3 +1,4 @@
+import {touchDesk} from './mobile.js'
 import {worktop} from './worktop.js'
 import {turntable} from './turntable.js'
 import {cup} from './vessels.js'
@@ -26,7 +27,7 @@ import stone from './assets/slate.jpg'
 import {physics,water,dyeField} from './simulation.js'
 const $=s=>document.querySelector(s), stage=$('section'), scene=new T.Scene, camera=new T.PerspectiveCamera(17,1,.1,60)
 const renderer=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true}), canvas=renderer.domElement
-stage.prepend(canvas);enableAudio();const player=gramophone()
+stage.prepend(canvas);enableAudio();touchDesk(canvas);const player=gramophone()
 const env=new HDRLoader().parse(hdr.buffer)
 const studio=new T.DataTexture(env.data,env.width,env.height,T.RGBAFormat,env.type)
 studio.mapping=T.EquirectangularReflectionMapping;studio.flipY=true
@@ -685,9 +686,11 @@ $('#reset').onclick=()=>{mixing.clear();dew.reset(+room.value);gas.reset();U.spe
 let drag
 canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
 canvas.onpointermove=e=>{if(!drag)return;yawTarget+=(e.clientX-drag[0])*.011;pitchTarget=T.MathUtils.clamp(pitchTarget+(e.clientY-drag[1])*.005,.025,.85);drag=[e.clientX,e.clientY]}
-canvas.onlostpointercapture=()=>drag=null
+canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null
 canvas.onwheel=e=>{e.preventDefault();zoomTarget=T.MathUtils.clamp(zoomTarget*Math.exp(T.MathUtils.clamp(e.deltaY*(e.deltaMode===1?16:1),-250,250)*.001),review?.94:.58,1.4)}
-let budget=1900000,elapsed=0,samples=0
+const mobileGPU=matchMedia("(pointer:coarse)").matches
+const cap=mobileGPU?900000:1900000
+let budget=cap,elapsed=0,samples=0
 function resize(width=stage.clientWidth,height=stage.clientHeight,ratio=Math.min(devicePixelRatio,1.25,Math.sqrt(budget/Math.max(1,width*height)))){
  camera.aspect=width/height;camera.updateProjectionMatrix()
  renderer.setPixelRatio(ratio);renderer.setSize(width,height,false)
@@ -768,7 +771,7 @@ function leaveFilm(){
  document.body.classList.add('fold')
  $('#fold').setAttribute('aria-expanded','false');$('#fold').title='拉开控制抽屉'
  review=true;document.body.classList.add('review')
- $('#hint').hidden=false;$('#hint').textContent='拖动旋转 · 滚轮缩放 · 再按铃清台'
+ $('#hint').hidden=false;$('#hint').textContent=navigator.maxTouchPoints?'单指旋转 · 双指缩放 · 按铃清台':'拖动旋转 · 滚轮缩放 · 再按铃清台'
  resize()
 }
 function finishReview(){
@@ -854,6 +857,7 @@ Promise.all([physics(cubes,waves,impact),modelReady]).then(([engine])=>{
 }).catch(e=>{console.error(e);$('footer').textContent='物理引擎加载失败，请刷新'})
 
 renderer.setAnimationLoop(ms=>{
+ if(mobileGPU&&innerHeight>innerWidth&&innerWidth<760){prev=ms;return}
  const dt=Math.min(.08,(ms-prev)*.001);prev=ms;let t=ms*.001
 
  const follow=reduced.matches?1:1-Math.exp(-dt*32)
@@ -899,7 +903,7 @@ renderer.setAnimationLoop(ms=>{
  if(!document.hidden&&!film&&dt>0){
   elapsed+=dt;samples++
   if(samples>=60&&elapsed>2){
-   const avg=elapsed/samples,next=avg>.033?Math.max(820000,budget*.78):avg<.019?Math.min(1900000,budget*1.14):budget
+   const avg=elapsed/samples,next=avg>.033?Math.max(mobileGPU?310000:820000,budget*.78):avg<.019?Math.min(cap,budget*1.14):budget
    if(next!==budget){budget=next;if(canvas.width*canvas.height>budget||next>canvas.width*canvas.height&&renderer.getPixelRatio()<Math.min(devicePixelRatio,1.25))resize()}
    samples=elapsed=0
   }
