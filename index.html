@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bar of Tusk · VESPER</title>
-<meta http-equiv="refresh" content="0;url=./studio/">
+<script>
+const phone = /Android|iPhone|iPod|iPad/i.test(navigator.userAgent) ||
+  (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)
+location.replace(phone?'./studio/mobile/index.html':'./studio/index.html')
+</script>
 <style>body{background:#101d20;color:#f3d098;text-align:center;margin:40vh auto;font:20px Georgia,serif}a{color:inherit}</style>
 </head>
-<body><a href="./studio/">进入 Bar of Tusk · 调酒模拟器</a></body>
+<body><a href="./studio/index.html">桌面版</a> · <a href="./studio/mobile/index.html">手机横屏版</a></body>
 </html>

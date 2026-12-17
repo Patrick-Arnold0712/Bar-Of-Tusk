@@ -4,7 +4,9 @@
 
 ## [▶ 在线试玩 Bar of Tusk](https://patrick-arnold0712.github.io/Bar-Of-Tusk/)
 
-无需安装，支持电脑鼠标和手机横屏触控。首次加载需要下载 3D 场景，点击页面后启用声音。
+[固定桌面版](https://patrick-arnold0712.github.io/Bar-Of-Tusk/studio/) · [固定手机横屏版](https://patrick-arnold0712.github.io/Bar-Of-Tusk/studio/mobile/)
+
+主页按设备分流，固定入口不会自动切换。无需安装，支持电脑鼠标和手机横屏触控。首次加载需要下载 3D 场景，点击页面后启用声音。
 
 ### 手机横屏
 
@@ -30,7 +32,8 @@
 ```sh
 cd studio
 npm ci
-npm run build
+npm run build         # 桌面版：studio.js
+npm run build:mobile  # 手机横屏版：mobile/studio.js
 ```
 
 入口为 `main.js`，构建输出为 `studio.js`。运行 `node crystal-physics.mjs` 检查杯型物理；安装 Edge 后可运行 `node console-test.cjs` 检查控制台及酒单预览。

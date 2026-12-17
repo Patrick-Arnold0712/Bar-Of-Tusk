@@ -1,1 +1,15 @@
-{"name":"sunset-studio","private":true,"scripts":{"build":"esbuild main.js --bundle --minify --loader:.ogg=binary --loader:.glb=binary --loader:.hdr=binary --loader:.jpg=dataurl --outfile=studio.js"},"dependencies":{"@dimforge/rapier3d-compat":"^0.19.3","esbuild":"^0.25.10","playwright-core":"^1.55.0","three":"^0.180.0"},"type":"module"}
+{
+  "name": "sunset-studio",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --loader:.ogg=binary --loader:.glb=binary --loader:.hdr=binary --loader:.jpg=dataurl --outfile=studio.js",
+    "build:mobile": "esbuild mobile/main.js --bundle --minify --loader:.ogg=binary --loader:.glb=binary --loader:.hdr=binary --loader:.jpg=dataurl --outfile=mobile/studio.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.19.3",
+    "esbuild": "^0.25.10",
+    "playwright-core": "^1.55.0",
+    "three": "^0.180.0"
+  },
+  "type": "module"
+}

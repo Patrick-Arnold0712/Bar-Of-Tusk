@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>暮色 · 调酒工作室</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>暮色 · 调酒工作室</title>
 <style>
 :root{--vesper-font:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif}
 body,button,input,select,textarea,output,option{font-family:var(--vesper-font)}
@@ -402,74 +402,12 @@ canvas[data-sliding]{cursor:grabbing!important}
 #drawer #batch:empty{display:none}
 #drawer #guide{line-height:1.8}
 #drawer #clear{border-color:#b7926259;background:#142324;color:#e8d4b3}
-
-#rotateDesk,#fitScene,#fullScreen,#gestureNote{display:none}
-.touchDesk #fullScreen:not([hidden]),.touchDesk #gestureNote{display:block}
-.touchDesk #gestureNote{color:#d3b787;font-size:12px;line-height:1.65;margin:10px 0 0}
-.touchDesk #fitScene:not([hidden]){display:block;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));background:#102123db;color:#edcc97;border:1px solid #d8aa6066;font-size:13px;padding:8px 13px;z-index:4}
-.touchDesk canvas{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.touchDesk button{touch-action:manipulation}
-@media (orientation:portrait) and (max-width:759px){
- .touchDesk #rotateDesk{display:flex;position:fixed;inset:0;z-index:2000;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:8vw;text-align:center;background:radial-gradient(ellipse at 10% 78%,#53321f,transparent 57%),radial-gradient(ellipse at 90% 23%,#164044,transparent 54%),#0c1618;color:#eac590}
- #rotateDesk strong{letter-spacing:.35em;font:22px Georgia}
- #rotateDesk svg{width:84px;margin:14px 0}
- #rotateDesk h2{color:#f7ead3;font-size:23px;font-weight:400}
- #rotateDesk p{font-size:14px;line-height:1.8;color:#d8cbb4}
- #rotateDesk button{flex:none;background:#eac590;color:#2d1a10;padding:12px 28px}
-}
-@media (orientation:landscape) and (max-height:600px){
- body.touchDesk{overflow:hidden;overscroll-behavior:none}
- .touchDesk main,.touchDesk:not(.film) main{display:block;height:100dvh}
- .touchDesk:not(.film) section{height:100dvh;width:100%}
- .touchDesk:not(.fold) aside{position:fixed;inset:0 0 0 auto;z-index:10;width:min(64vw,344px);padding:14px max(15px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) 18px;overflow:auto}
- .touchDesk:not(.fold) #fold{right:min(64vw,344px)}
- .touchDesk #fold{right:env(safe-area-inset-right);top:48%;padding:8px 10px;min-width:35px;font-size:12px}
- .touchDesk #shelf{top:max(7px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));padding:9px 13px;font-size:13px}
- .touchDesk #hint{top:max(5px,env(safe-area-inset-top));left:50%;font-size:11px;line-height:1.35;padding:4px 10px;max-width:52vw;white-space:normal;text-align:center}
- .touchDesk #belt:not([hidden]){bottom:max(3px,env(safe-area-inset-bottom));max-height:44px;max-width:68vw}
- .touchDesk #belt #palm{overflow-x:auto}
- .touchDesk #slip,.touchDesk #slip.tucked{right:max(10px,env(safe-area-inset-right));top:7px;max-height:85dvh;overflow:auto}
- .touchDesk #slip.tucked button{max-width:19vw}
- .touchDesk #slip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .touchDesk dialog{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
- .touchDesk #naming,.touchDesk #catalog{padding:8px;width:min(890px,91vw)}
- .touchDesk #nameForm,.touchDesk #catalog .spread{display:grid;grid-template-columns:1fr 1fr}
- .touchDesk #nameForm .leaf,.touchDesk #catalog .leaf{height:calc(93dvh - 20px);padding:16px 6%;overflow:auto;outline-offset:-7px}
- .touchDesk .leaf>*{flex-shrink:0}
- .touchDesk #nameForm .seal,.touchDesk #glassArt,.touchDesk #catalog #actions p,.touchDesk #nameForm .leftPage p{display:none}
- .touchDesk #nameTitle{margin-top:auto}
- .touchDesk #signature{margin:6px 0;font-size:20px}
- .touchDesk #nameForm button,.touchDesk #catalog button,.touchDesk #nameForm .bookTabs button{font-size:13px;padding:8px 6px}
- .touchDesk .bookTabs{gap:3px;flex-wrap:wrap}
- .touchDesk #catalog #menuTitle,.touchDesk .rightPage h2{font-size:19px;margin:8px 0}
- .touchDesk #catalog #menuRows,.touchDesk #bookRows{flex:1 0 75px;max-height:none;overflow:auto;margin:3px 0}
- .touchDesk #menuRows li,.touchDesk #bookRows li{font-size:13px;line-height:1.55}
- .touchDesk #catalog #menuRating{margin:5px auto;font-size:12px}
- .touchDesk #catalog #cancelMenu{margin:0}
- .touchDesk #catalog #actions p{display:block;font:10px var(--vesper-font);margin:1px 0 3px}
- .touchDesk #catalog #make{padding:8px 10px}
- .touchDesk #catalog .folioTotal{padding:3px 0;font-size:13px;margin:0}
- .touchDesk #catalog .rightPage small{display:none}
- .touchDesk #catalog #flip button{font-size:24px;padding:0 15px}
- .touchDesk #jukebox{padding:12px 18px;width:min(500px,88vw)}
- .touchDesk #deck{display:none}
- .touchDesk #jukebox #sleeves{max-height:29dvh;overflow:auto}
- .touchDesk #jukebox label,.touchDesk #trackName{margin:4px 0}
- .touchDesk #filmRows{font-size:min(13px,1.65vw);line-height:1.6}
- .touchDesk #filmRows.long{font-size:10px;line-height:1.3}
- .touchDesk #filmRecipe small{font-size:10px;letter-spacing:.04em;padding-bottom:5px;margin-bottom:6px}
- .touchDesk #filmRating{font-size:11px;gap:.15em .55em;margin:.55em 0}
- .touchDesk #inspect{font-size:10px}
- .touchDesk #credit .ornament,.touchDesk #credit .ornament+small{display:none}
- .touchDesk.film #credit{left:max(2vw,env(safe-area-inset-left))}
- .touchDesk.film #filmRecipe{right:max(2vw,env(safe-area-inset-right))}
-}
 </style>
-<body class="fold"><div id="rotateDesk"><strong>V E S P E R</strong><svg viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="19" width="76" height="42" rx="7"/><path d="M75 35v10M21 13Q39 -4 61 10l-9 2m9-2-3-9"/></svg><h2>请横屏游玩</h2><p id="rotateNote">将手机横过来，展开完整吧台。</p><button id="enterWide">横屏全屏游玩</button></div><main><section><button id="fitScene" hidden>还原视野</button><div id="credit"><small id="filmKind"></small><div id="filmName"></div><div class="ornament"><i></i>✧<i></i></div><small>V E S P E R</small><div id="filmRating"></div><div id="inspect">单击画面　·　自由查看</div></div><div id="filmRecipe"><small>本杯配方　 /　 <b id="filmTotal"></b></small><ul id="filmRows"></ul></div><button id="shelf" disabled>转身 · 酒柜 ↷</button><div id="belt" hidden><strong id="heldCount"></strong><div id="palm"></div></div><header>◒ VESPER</header><div id=hint></div><button id=fold title="拉开控制抽屉" aria-expanded=false aria-controls="drawer">控制台</button>
+<body class="fold"><main><section><div id="credit"><small id="filmKind"></small><div id="filmName"></div><div class="ornament"><i></i>✧<i></i></div><small>V E S P E R</small><div id="filmRating"></div><div id="inspect">单击画面　·　自由查看</div></div><div id="filmRecipe"><small>本杯配方　 /　 <b id="filmTotal"></b></small><ul id="filmRows"></ul></div><button id="shelf" disabled>转身 · 酒柜 ↷</button><div id="belt" hidden><strong id="heldCount"></strong><div id="palm"></div></div><header>◒ VESPER</header><div id=hint></div><button id=fold title="拉开控制抽屉" aria-expanded=false aria-controls="drawer">控制台</button>
 <div id=slip hidden><button title="拖动酒单，轻点折起或展开"><b></b><output></output></button><ul></ul><small></small></div>
 <strong hidden id=progress></strong><button id=resume>继续调制</button><footer>拖动旋转 · 滚轮缩放</footer></section>
 <aside id=drawer><small>01　/　COCKTAIL STUDIO</small><h1>龙舌兰日出</h1><p>Tequila Sunrise</p>
-<p id="gestureNote">单指拖动使用 · 长按拿起或移动<br>双指缩放与平移 · 轻点唱片机选曲</p><div id=rackPanel><button id="fullScreen">全屏游玩</button>
+<div id=rackPanel>
 <button id=audio aria-pressed=true>声音 · 开</button><button id=view>回正视角</button><button id=assist aria-pressed=true>配方定量</button>
 <button id=mode aria-pressed=true>开启物理</button><button id=photo disabled>保存成品图</button><button id=lastShot hidden>上杯留影</button>
 </div>
@@ -528,7 +466,7 @@ canvas[data-sliding]{cursor:grabbing!important}
 <details id="changes"><summary>调整原料与配饰</summary><div id="pairing"></div><button id="trimOnly">只换配饰</button></details>
 <div id="actions"><p>预览或备料将清空当前杯和吧台</p><button id="preview">预览成品</button><button id="make">按配方备料</button></div>
 <button id="cancelMenu">合上酒单　›</button>
-</div></div></dialog><script src="studio.js?v=landscape1"></script></html>
+</div></div></dialog><script src="studio.js?v=desktop1"></script></html>
 
 
 
