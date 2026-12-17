@@ -466,7 +466,70 @@ canvas[data-sliding]{cursor:grabbing!important}
 <details id="changes"><summary>调整原料与配饰</summary><div id="pairing"></div><button id="trimOnly">只换配饰</button></details>
 <div id="actions"><p>预览或备料将清空当前杯和吧台</p><button id="preview">预览成品</button><button id="make">按配方备料</button></div>
 <button id="cancelMenu">合上酒单　›</button>
-</div></div></dialog><script src="studio.js?v=desktop1"></script></html>
+</div></div></dialog><script defer id="studioBoot" src="studio.js?v=desktop1"></script>
+<style>
+#arrival{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;justify-items:center;gap:clamp(8px,3vh,24px);text-align:center;background:radial-gradient(ellipse at 82% 18%,#143a40,transparent 59%),radial-gradient(ellipse at 12% 93%,#41291e,transparent 55%),#091518;color:#efcd98;transition:opacity .55s}
+#arrival svg{height:clamp(84px,25vh,176px);width:auto;filter:drop-shadow(0 0 13px #fdad552a)}
+#arrival strong{font:normal clamp(20px,4vh,32px) Georgia,serif;letter-spacing:.42em;padding-left:.42em}
+#arrival .pour{animation:arrival-fill 3.8s ease-in-out infinite}
+#arrival .spark{animation:arrival-glint 1.9s ease-in-out infinite;transform-origin:119px 24px}
+#arrivalStatus{color:#e4d6bf;font-size:14px;letter-spacing:.12em;max-width:90vw}
+#arrivalRetry{border:1px solid #d7ac73;border-radius:30px;padding:10px 24px;background:#121f22;color:#ffda9f;font:14px var(--vesper-font);cursor:pointer}
+#arrivalRetry[hidden]{display:none}
+@keyframes arrival-fill{0%,100%{transform:translateY(49px)}45%,65%{transform:translateY(0)}}
+@keyframes arrival-glint{50%{opacity:.28;transform:scale(.55)}}
+@media(prefers-reduced-motion:reduce){#arrival *{animation:none!important}#arrival{transition:none}}
+</style>
+<div id="arrival">
+<svg viewBox="0 0 150 150" aria-hidden="true">
+<defs><linearGradient id="sunriseFill" x2="0" y2="1"><stop stop-color="#ffdb80"/><stop offset=".48" stop-color="#e97b38"/><stop offset="1" stop-color="#ac3328"/></linearGradient>
+<clipPath id="bowlMask"><path d="M23 40H127L75 89Z"/></clipPath></defs>
+<g clip-path="url(#bowlMask)"><path class="pour" fill="url(#sunriseFill)" d="M16 46Q46 39 75 46T134 46V94H16Z"/></g>
+<path d="M15 36H135L75 93Z M75 93V129Q75 134 52 136H98Q75 134 75 129" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<path class="spark" fill="currentColor" d="M119 12Q120 23 129 24Q120 25 119 36Q118 25 109 24Q118 23 119 12"/>
+</svg>
+<strong>VESPER</strong>
+<div id="arrivalStatus" role="status">正在载入吧台</div>
+<button type="button" id="arrivalRetry" hidden>重新加载</button>
+</div>
+<script>
+(()=>{
+ const cover=document.getElementById('arrival'),status=document.getElementById('arrivalStatus'),retry=document.getElementById('arrivalRetry')
+ const stage=document.querySelector('section'),footer=document.querySelector('footer')
+ let finished=false
+ retry.onclick=()=>location.reload()
+ const slow=setTimeout(()=>{status.textContent='加载时间较长，仍在准备中';retry.hidden=false},20000)
+ function stop(){
+   finished=true;clearTimeout(slow);observer.disconnect()
+   window.removeEventListener('error',fail)
+ }
+ function fail(event){
+   if(finished)return
+   stop()
+   status.textContent=event.target===window?'场景启动失败，请检查浏览器是否支持 WebGL 2':'资源加载失败，请检查网络后重试'
+   retry.hidden=false
+ }
+ const observer=new MutationObserver(()=>{
+   if(footer.textContent.includes('物理引擎加载失败')){
+     stop();status.textContent='物理引擎加载失败';retry.hidden=false
+   }else if(stage.dataset.engine==='rapier'){
+     observer.disconnect()
+     requestAnimationFrame(()=>requestAnimationFrame(()=>{
+       if(finished)return
+       stop();cover.style.opacity='0';cover.style.pointerEvents='none'
+       setTimeout(()=>cover.remove(),600)
+     }))
+   }
+ })
+ observer.observe(stage,{attributes:true,attributeFilter:['data-engine']})
+ observer.observe(footer,{childList:true,subtree:true,characterData:true})
+ window.addEventListener('error',fail)
+ const script=document.getElementById('studioBoot')
+ script.onerror=fail
+ script.onload=()=>{if(!finished)status.textContent='正在布置灯光与酒具'}
+})()
+</script>
+</html>
 
 
 
